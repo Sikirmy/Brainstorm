@@ -4,6 +4,8 @@
 
 Outdoor-App für Wandern und Radfahren, die Navigation, Aufzeichnung und Community verbindet.
 
+Der Weg zur echten App steht in [PLAN.md](PLAN.md).
+
 `prototyp/` enthält einen klickbaren Prototyp ohne Build-Schritt. Lokal starten:
 
 ```bash
