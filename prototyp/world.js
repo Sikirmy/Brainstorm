@@ -1,5 +1,6 @@
-// Echte Karte der Tegernseer Berge (karte.webp, data.js). Strecken folgen echten Wegen.
-const SIZE = 1000, M = GEO.M;          // Karte 1000 x 1000 Einheiten, 1 Einheit = 15,73 Meter
+// Echte Karte der Tegernseer Berge (karte.webp, data.js), dazu die Orte aus dem allgemeinen Feed (welt/, welt.js).
+// Strecken folgen echten Wegen.
+const SIZE = 1000; GEO.img='karte';          // Karte 1000 x 1000 Einheiten, 1 Einheit = 15,73 Meter
 const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
 function at(t,s){
   s=clamp(s,0,t.len); let a=0,b=t.cum.length-1; while(b-a>1){const m=(a+b)>>1; t.cum[m]<=s?a=m:b=m}
@@ -16,10 +17,15 @@ const TOURS=[
  {id:'wallberg',name:'Wallberg und Setzberg',sport:'Wandern',off:0,by:'Mira Kofler',rate:4.5,n:98},
  {id:'hirschberg',name:'Hirschberg ab Scharling',sport:'Wandern',off:1,rate:4.7,n:187},
  {id:'seerunde',name:'Tegernsee-Runde',sport:'Radtour',off:1,rate:4.3,n:256},
- {id:'aueralm',name:'Aueralm-Schleife',sport:'Mountainbike',off:0,by:'Jonas Wirth',rate:4.4,n:73}
+ {id:'aueralm',name:'Aueralm-Schleife',sport:'Mountainbike',off:0,by:'Jonas Wirth',rate:4.4,n:73},
+ {id:'saeuling',name:'Säuling ab Pflach',sport:'Wandern',off:0,by:'Finn Berger',rate:4.8,n:318,wo:'Ammergauer Alpen, Tirol'},
+ {id:'first',name:'First Cliff Walk und Bachalpsee',sport:'Wandern',off:1,rate:4.6,n:1204,wo:'Grindelwald, Schweiz'},
+ {id:'landwasser',name:'Landwasserviadukt ab Filisur',sport:'Wandern',off:1,rate:4.7,n:642,wo:'Graubünden, Schweiz'},
+ {id:'bueelen',name:'Büelenhorn ab Monstein',sport:'Wandern',off:0,by:'Nia Vogt',rate:4.9,n:57,wo:'Davos, Schweiz'},
+ {id:'hooker',name:'Hooker Valley Track',sport:'Wandern',off:1,rate:4.9,n:2310,wo:'Aoraki, Neuseeland'}
 ];
 for(const t of TOURS){
-  const g=GEO.tours[t.id]; t.pts=g.p.map(p=>[p[0],p[1]]); t.ele=g.p.map(p=>p[2]); t.km=g.km; t.up=g.up; t.down=g.down;
+  t.geo=GEO.tours[t.id]?GEO:WELT[t.id]; t.wo||='Tegernseer Berge'; const g=t.geo.tours[t.id]; t.pts=g.p.map(p=>[p[0],p[1]]); t.ele=g.p.map(p=>p[2]); t.km=g.km; t.up=g.up; t.down=g.down;
   t.cum=[0]; for(let i=1;i<t.pts.length;i++) t.cum.push(t.cum[i-1]+Math.hypot(t.pts[i][0]-t.pts[i-1][0],t.pts[i][1]-t.pts[i-1][1]));
   t.len=t.cum[t.cum.length-1]; t.max=Math.max(...t.ele);
   // Gehzeit nach DIN 33466: der größere Wert zählt ganz, der kleinere halb
@@ -28,13 +34,12 @@ for(const t of TOURS){
   t.diff=t.sport==='Radtour'?'Leicht':t.up<500?'Leicht':t.up<1000?'Mittel':'Schwer';
   if(!t.by) t.by='Tourismusregion (Beispiel)';
 }
-const POIS=GEO.pois;
-for(const t of TOURS) t.top=Math.max(t.max,...GEO.peaks.filter(p=>nearest(t.pts,p[2],p[3]).d<4).map(p=>p[1]));
+for(const t of TOURS) t.top=Math.max(t.max,...t.geo.peaks.filter(p=>nearest(t.pts,p[2],p[3]).d*t.geo.M<63).map(p=>p[1]));
 const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches};
-const BASES={}; const base=()=>{const f=isDark()?'karte-nacht.webp':'karte.webp';if(!BASES[f]){BASES[f]=new Image();BASES[f].src=f}return BASES[f]};
+const BASES={}; const base=w=>{const f=(w===GEO?'':'welt/')+w.img+(isDark()?'-nacht.webp':'.webp');if(!BASES[f]){BASES[f]=new Image();BASES[f].src=f}return BASES[f]};
 class MapView{
   constructor(canvas,o={}){
-    this.c=canvas; this.g=canvas.getContext('2d'); this.o=o; this.x=500; this.y=500; this.z=.5; this.pins=[]; this.lines=[];
+    this.c=canvas; this.g=canvas.getContext('2d'); this.o=o; this.geo=o.geo||GEO; this.x=500; this.y=500; this.z=.5; this.pins=[]; this.lines=[];
     this.ro=new ResizeObserver(()=>{const r=canvas.getBoundingClientRect(); if(!r.width)return; this.w=r.width; this.h=r.height; const d=Math.min(devicePixelRatio||1,2.5);
       canvas.width=r.width*d; canvas.height=r.height*d; this.d=d; if(this.box&&!this.moved) this.fit(...this.box); this.paint()});
     this.ro.observe(canvas);
@@ -72,7 +77,7 @@ class MapView{
   draw(){
     const now=performance.now();
     if(this.tw){const {from,to,t}=this.tw,p=Math.min(1,(now-t)/900),e=1-(1-p)**4;this.x=from[0]+(to[0]-from[0])*e;this.y=from[1]+(to[1]-from[1])*e;this.z=Math.exp(Math.log(from[2])+(Math.log(to[2])-Math.log(from[2]))*e);this.lim();if(p<1)this.paint();else this.tw=null}
-    const g=this.g, z=this.z, dark=isDark(), B=base(), INK=dark?'#f3f5f6':'#11151a', HALO=dark?'#0c0f12dd':'#ffffffe6';
+    const g=this.g, z=this.z, dark=isDark(), B=base(this.geo), INK=dark?'#f3f5f6':'#11151a', HALO=dark?'#0c0f12dd':'#ffffffe6';
     g.setTransform(this.d,0,0,this.d,0,0); g.imageSmoothingQuality='high';
     if(!B.complete||!B.naturalWidth){B.addEventListener('load',()=>this.paint(),{once:true});return}
     const end=this.sy(SIZE), bg=dark?'12,15,18':'226,230,230'; if(end<this.h){g.fillStyle=`rgb(${bg})`;g.fillRect(0,0,this.w,this.h)}
@@ -86,8 +91,8 @@ class MapView{
       if(used.some(u=>Math.abs(u[0]-X)<u[2]+w&&Math.abs(u[1]-Y)<17))return; used.push([X,Y,w]);
       if(sym===1){g.fillStyle=INK;g.beginPath();g.moveTo(PX,Y-7);g.lineTo(PX+6,Y+4);g.lineTo(PX-6,Y+4);g.fill()} g.strokeStyle=HALO;g.strokeText(s,X,Y+19+under);g.fillStyle=INK;g.fillText(s,X,Y+19+under)};
     if(!this.o.plain){
-      for(const [s,x,y] of GEO.towns) label(s,x,y-12,2);
-      for(const [s,h,x,y] of z<.6?GEO.peaks.slice(0,4):GEO.peaks) label(s+' '+h.toLocaleString('de'),x,y,1);
+      for(const [s,x,y] of this.geo.towns) label(s,x,y-12,2);
+      for(const [s,h,x,y] of z<.6?this.geo.peaks.slice(0,4):this.geo.peaks) label(s+' '+h.toLocaleString('de'),x,y,1);
     }
     for(const p of this.pins){ const X=this.sx(p.x),Y=this.sy(p.y); if(X<-40||X>this.w+40||Y<-40||Y>this.h+40)continue;
       if(p.img){const r=z<.6?13:17;g.beginPath();g.arc(X,Y,r+3,0,7);g.fillStyle=p.warn?'#f2583c':'#fff';g.fill();g.save();g.beginPath();g.arc(X,Y,r,0,7);g.clip();if(p.img.complete&&p.img.naturalWidth){const s=Math.min(p.img.naturalWidth,p.img.naturalHeight);g.drawImage(p.img,(p.img.naturalWidth-s)/2,(p.img.naturalHeight-s)/2,s,s,X-r,Y-r,r*2,r*2)}else{p.img.onload=()=>this.paint()}g.restore()}

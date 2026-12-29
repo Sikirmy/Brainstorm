@@ -2,7 +2,7 @@
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Spur Touren-App</title>
-<meta name="claude:search" content="Klickbarer Prototyp einer Outdoor-App für Wandern und Radfahren, die Navigation, Aufzeichnung und Community verbindet. Man öffnet Beiträge, findet die verlinkte Tour, folgt ihr mit simuliertem GPS und teilt danach einen eigenen Beitrag. Man kann Freunde einladen und sieht sie unterwegs auf der Karte. Modernes Design mit schwebendem Glas, großen Bildern und fließenden Übergängen, Karte der Tegernseer Berge mit Beispielbeiträgen. Ähnlich wie Komoot, Strava und Instagram in einer App.">
+<meta name="claude:search" content="Klickbarer Prototyp einer Outdoor-App für Wandern und Radfahren. Ein Vollbild-Feed zeigt kurze Bergvideos für alle, für die Region und von Freunden, und an jedem Video hängt die passende Route. Man wischt durch Videos, öffnet die Tour, folgt ihr mit simuliertem GPS und teilt danach einen eigenen Beitrag. Man kann Freunde einladen und sieht sie unterwegs auf der Karte. Modernes Design mit schwebendem Glas, großen Bildern und fließenden Übergängen, Karte der Tegernseer Berge mit Beispielbeiträgen. Ähnlich wie TikTok, Komoot und Strava in einer App.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&display=swap">
 <link rel="stylesheet" href="style.css">
 </head><body>
@@ -11,9 +11,9 @@
     <svg class="range" viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
     <div class="intro">
       <h1>Spur</h1>
-      <p>Eine App von der Idee bis zur Erinnerung. Folge den Stationen oder tippe direkt im Handy.</p>
+      <p>Du siehst ein Video und weißt sofort, welche Route das ist. Folge den Stationen oder tippe direkt im Handy.</p>
       <nav class="post g on-pic" id="signs" aria-label="Ablauf des Prototyps"></nav>
-      <p class="small">Karte und Wege sind echt, die Touren daraus berechnet. Personen, Beiträge, Zustände, Bewertungen und GPS sind Beispiele. Bitte nicht zur Tourenplanung nutzen.<br>Fotos: Wikimedia Commons, Namen und Lizenzen am Ende des Feeds.<br>Karte: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-Mitwirkende, Overture Maps, Terrain Tiles</p>
+      <p class="small">Karte und Wege sind echt, die Touren daraus berechnet. Personen, Beiträge, Zustände, Bewertungen und GPS sind Beispiele. Bitte nicht zur Tourenplanung nutzen.<br>Fotos und Videos: Wikimedia Commons, Namen und Lizenzen im Profil.<br>Karte: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-Mitwirkende, Overture Maps, Terrain Tiles</p>
     </div>
   </aside>
   <div class="phone" id="phone">
@@ -25,6 +25,7 @@
   </div>
 </div>
 <script src="data.js"></script>
+<script src="welt.js"></script>
 <script src="fx.js"></script>
 <script src="world.js"></script>
 <script src="photos.js"></script>
