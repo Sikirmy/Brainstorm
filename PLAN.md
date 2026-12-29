@@ -8,7 +8,7 @@ Stand: 29. Dezember 2026. „Spur“ ist ein Arbeitstitel.
 
 ## Kurzfassung
 
-- **Ziel:** Zum Start der Wandersaison im Mai 2027 eine App für iPhone und Android, zuerst nur für die Tegernseer Berge.
+- **Ziel:** Zum Start der Wandersaison im Mai 2027 eine App für iPhone und Android. Videos kommen von überall, geprüfte Touren und Offline-Karten zuerst aus den Tegernseer Bergen.
 - **Reihenfolge:** Zuerst zwei Beweise nebeneinander: Wollen Leute Videos mit Route, und läuft das GPS zuverlässig? Danach App, Testgruppe, Store.
 - **Größtes technisches Risiko:** Aufzeichnung bei gesperrtem Handy. Deshalb wird das ganz am Anfang getestet.
 - **Größtes Geschäftsrisiko:** Ein leerer Feed. Deshalb starten wir mit rund 100 ausgewählten Videos, einer Region und einer festen Testgruppe.
