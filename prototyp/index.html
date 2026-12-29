@@ -2,8 +2,8 @@
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Spur Touren-App</title>
-<meta name="claude:search" content="Klickbarer Prototyp einer Outdoor-App für Wandern und Radfahren, die Navigation, Aufzeichnung und Community verbindet. Man öffnet Beiträge, findet die verlinkte Tour, folgt ihr mit simuliertem GPS und teilt danach einen eigenen Beitrag. Man kann Freunde einladen und sieht sie unterwegs auf der Karte. Ruhiges Design in Naturtönen, Karte der Tegernseer Berge mit Beispielbeiträgen. Ähnlich wie Komoot, Strava und Instagram in einer App.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;600&display=swap">
+<meta name="claude:search" content="Klickbarer Prototyp einer Outdoor-App für Wandern und Radfahren, die Navigation, Aufzeichnung und Community verbindet. Man öffnet Beiträge, findet die verlinkte Tour, folgt ihr mit simuliertem GPS und teilt danach einen eigenen Beitrag. Man kann Freunde einladen und sieht sie unterwegs auf der Karte. Modernes Design mit schwebendem Glas, großen Bildern und fließenden Übergängen, Karte der Tegernseer Berge mit Beispielbeiträgen. Ähnlich wie Komoot, Strava und Instagram in einer App.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&display=swap">
 <link rel="stylesheet" href="style.css">
 </head><body>
 <div class="stage">
@@ -12,19 +12,20 @@
     <div class="intro">
       <h1>Spur</h1>
       <p>Eine App von der Idee bis zur Erinnerung. Folge den Stationen oder tippe direkt im Handy.</p>
-      <nav class="post" id="signs" aria-label="Ablauf des Prototyps"></nav>
+      <nav class="post g on-pic" id="signs" aria-label="Ablauf des Prototyps"></nav>
       <p class="small">Karte und Wege sind echt, die Touren daraus berechnet. Personen, Beiträge, Zustände, Bewertungen und GPS sind Beispiele. Bitte nicht zur Tourenplanung nutzen.<br>Karte: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-Mitwirkende, Overture Maps, Terrain Tiles</p>
     </div>
   </aside>
   <div class="phone" id="phone">
     <main id="view" tabindex="-1"></main>
-    <nav class="tabs" id="tabs" aria-label="Hauptmenü"></nav>
+    <nav class="tabs g" id="tabs" aria-label="Hauptmenü"></nav>
     <div class="shade" id="shade" hidden></div>
-    <section class="sheet" id="sheet" role="dialog" aria-modal="true" hidden></section>
-    <div class="toast" id="toast" role="status"></div>
+    <section class="sheet g" id="sheet" role="dialog" aria-modal="true" hidden></section>
+    <div class="toast g" id="toast" role="status"></div>
   </div>
 </div>
 <script src="data.js"></script>
+<script src="fx.js"></script>
 <script src="world.js"></script>
 <script src="scenes.js"></script>
 <script src="app.js"></script>
