@@ -6,15 +6,17 @@ const ic=(n,l)=>`<svg class="i" viewBox="0 0 24 24" ${l?`role="img" aria-label="
  play:'<path d="M8 5v14l11-7z"/>',star:'<path d="M12 3l2.7 5.9 6.300.7-4.7 4.3 1.3 6.300L12 17l-5.6 3.2 1.300-6.300L3 9.6l6.300-.7z"/>',plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>',aim:'<circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>',cam:'<path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy="13" r="3.5"/>',pause:'<path d="M8 5v14M16 5v14"/>',left:'<path d="M15 5l-7 7 7 7"/>',group:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-4 3-6 6.5-6s5.900 2 6.5 6M16 5a3.5 3.5 0 0 1 0 6.5M18 14.5c2 .8 3.200 2.6 3.5 5.5"/>',ok:'<path d="M4 12l5 6L20 6"/>'}[n]}</svg>`;
 const USERS={lena:['Lena Brandl','#c2452c'],jonas:['Jonas Wirth','#2a6f97'],mira:['Mira Kofler','#8a5a9e'],tobi:['Tobi Egger','#3d7f78'],sepp:['Sepp Reiter','#8f6a2a'],ich:['Du','#39434d']}, first=u=>USERS[u][0].split(' ')[0];
 const T=id=>TOURS.find(t=>t.id===id);
+// Fotos stehen in photos.js. Personen, Texte und Zustände sind erfunden.
 const POSTS=[
- {id:'p1',u:'mira',tour:'neureuth',ago:3,shots:[{scene:'hut',f:.3},{scene:'forest',f:.14},{scene:'ridge~',f:.5}],cond:[['Hütte offen'],['Weg trocken']],text:'Abendsonne auf der Neureuth. Der Aufstieg ist trocken, Turnschuhe haben gereicht.',likes:48,c:[['tobi','Wie voll war es?'],['mira','Unter der Woche ganz entspannt.']]},
- {id:'p2',u:'lena',tour:'hirschberg',ago:20,mit:['jonas'],shots:[{scene:'snow',f:.46,video:1},{scene:'forest~',f:.2},{scene:'ridge',f:.56},{scene:'hut~',f:.7}],cond:[['Schnee ab 1.400 m',1],['Gute Sicht']],text:'Oben liegt noch eine geschlossene Schneedecke, die Spur ist aber gut getreten. Stöcke und Grödel haben geholfen.',likes:131,c:[['jonas','Schön war das. Nächstes Mal früher los!']]},
- {id:'p3',u:'jonas',tour:'aueralm',ago:28,shots:[{scene:'mud',f:.36},{scene:'bike~',f:.12}],cond:[['Matschig',1]],text:'Nach dem Regen ist das Waldstück richtig schmierig. Ab der Forststraße läuft es wieder.',likes:37,c:[]},
- {id:'p4',u:'tobi',tour:'seerunde',ago:5,shots:[{scene:'lake',f:.42},{scene:'bike',f:.2}],cond:[['Wenig los'],['Weg trocken']],text:'Kurzer Stopp am Steg. Wasser eiskalt, Aussicht umsonst.',likes:76,c:[['lena','Warst du drin?'],['tobi','Bis zu den Knien. Zählt das?']]},
- {id:'p5',u:'sepp',tour:'riederstein',ago:9,shots:[{scene:'ridge',f:.47},{scene:'forest',f:.2}],cond:[['Weg trocken'],['Gute Sicht']],text:'Die letzten Stufen zum Riederstein ziehen sich, aber der Blick auf den See ist jede wert.',likes:89,c:[]},
- {id:'p6',u:'lena',tour:'baumgarten',ago:26,shots:[{scene:'forest~',f:.12},{scene:'scree~',f:.4}],cond:[['Weg trocken']],text:'Der Waldweg ab Tegernsee ist frei, keine umgestürzten Bäume mehr.',likes:22,c:[]},
- {id:'p7',u:'mira',tour:'wallberg',ago:46,mit:['sepp'],shots:[{scene:'scree',f:.38,video:1},{scene:'ridge~',f:.52},{scene:'forest',f:.85}],cond:[['Rutschige Steine',1]],text:'Unter dem Gipfel wird es felsig. Bei Nässe würde ich hier nicht gehen.',likes:64,c:[['sepp','Guter Hinweis.']]},
- {id:'p8',u:'jonas',tour:'seerunde',ago:51,shots:[{scene:'bike',f:.72},{scene:'lake~',f:.6}],cond:[['Viel los',1]],text:'Westufer bei bestem Licht. Am Wochenende lieber früh starten, da teilt man sich den Weg.',likes:55,c:[]}];
+ {id:'p1',u:'mira',tour:'neureuth',ago:3,shots:[{scene:'neu1',f:.3},{scene:'neu2',f:.24},{scene:'neu3',f:.36}],cond:[['Hütte offen'],['Weg gespurt']],text:'Winterabend auf der Neureuth. Der Weg ist gut gespurt, für den Abstieg lohnt sich eine Stirnlampe.',likes:48,c:[['tobi','Wie voll war es?'],['mira','Unter der Woche ganz entspannt.']]},
+ {id:'p2',u:'lena',tour:'hirschberg',ago:20,mit:['jonas'],shots:[{scene:'hir1',f:.34,video:1},{scene:'hir2',f:.4},{scene:'hir3',f:.46},{scene:'hir4',f:.56}],cond:[['Schnee ab 1.400 m',1],['Nebel',1]],text:'Unten dichter Nebel, oben liegt noch Schnee. Die Markierung ist gut zu finden, Stöcke haben geholfen.',likes:131,c:[['jonas','Schön war das. Nächstes Mal früher los!']]},
+ {id:'p3',u:'jonas',tour:'aueralm',ago:28,shots:[{scene:'wald1',f:.36},{scene:'mtb1',f:.5}],cond:[['Matschig',1]],text:'Nach dem Regen ist das Waldstück richtig schmierig. Ab der Forststraße läuft es wieder.',likes:37,c:[]},
+ {id:'p4',u:'tobi',tour:'seerunde',ago:5,shots:[{scene:'see1',f:.42},{scene:'see2',f:.5},{scene:'see3',f:.62}],cond:[['Wenig los'],['Weg trocken']],text:'Kurzer Stopp am Steg. Wasser eiskalt, Aussicht umsonst.',likes:76,c:[['lena','Warst du drin?'],['tobi','Bis zu den Knien. Zählt das?']]},
+ {id:'p5',u:'sepp',tour:'riederstein',ago:9,shots:[{scene:'rie1',f:.42},{scene:'rie2',f:.47},{scene:'rie3',f:.49}],cond:[['Weg trocken'],['Gute Sicht']],text:'Die letzten Stufen zum Riederstein ziehen sich, aber der Blick auf den See ist jede wert.',likes:89,c:[]},
+ {id:'p6',u:'lena',tour:'baumgarten',ago:26,shots:[{scene:'bau1',f:.12},{scene:'bau2',f:.2}],cond:[['Weg trocken']],text:'Der Waldweg ab Tegernsee ist frei, keine umgestürzten Bäume mehr. Nur viel Laub.',likes:22,c:[]},
+ {id:'p7',u:'mira',tour:'wallberg',ago:46,mit:['sepp'],shots:[{scene:'wal1',f:.38,video:1},{scene:'wal2',f:.4},{scene:'wal3',f:.52}],cond:[['Rutschige Steine',1]],text:'Unter dem Gipfel wird es felsig. Bei Nässe würde ich hier nicht gehen.',likes:64,c:[['sepp','Guter Hinweis.']]},
+ {id:'p8',u:'jonas',tour:'seerunde',ago:51,shots:[{scene:'see4',f:.72},{scene:'see5',f:.12},{scene:'see6',f:.6}],cond:[['Viel los',1]],text:'Westufer bei bestem Licht. Am Wochenende lieber früh starten, da teilt man sich den Weg.',likes:55,c:[]},
+ {id:'p9',u:'lena',tour:'wallberg',ago:74,shots:[{scene:'wal5',f:.39}],cond:[['Schnee',1],['Gute Sicht']],text:'Über den Wolken. Mehr muss man dazu nicht sagen.',likes:203,c:[]}];
 
 const KEY='spur-prototyp-2', base={liked:{},saved:{hirschberg:1},follow:{lena:1,jonas:1,mira:1},mine:[],say:{},rate:{},done:{},tab:'freunde',plans:[],inv:0};
 let S=structuredClone(base); try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
@@ -27,7 +29,7 @@ const n1=(v,d=1)=>v.toLocaleString('de',{minimumFractionDigits:d,maximumFraction
 const dur=m=>{m=Math.round(m/5)*5;return (m/60|0)+':'+String(m%60).padStart(2,'0')+' h'};
 const ago=p=>{const h=p.at?(Date.now()-p.at)/36e5:p.ago;return h<.02?'gerade eben':h<1?`vor ${Math.max(1,Math.round(h*60))} Min.`:h<12?`vor ${Math.round(h)} Std.`:h<36?'gestern':`vor ${Math.round(h/24)} Tagen`};
 const av=u=>`<span class="av" style="background:${USERS[u][1]}" aria-hidden="true">${USERS[u][0].split(' ').map(w=>w[0]).join('')}</span>`;
-const pic=q=>q.photo?`<img src="${esc(q.photo)}" alt="Foto von unterwegs">`:scene(q.scene), img=p=>pic(p.shots[0]);
+const pic=q=>q.photo?`<img src="${esc(q.photo)}" alt="Foto von unterwegs">`:(f=>f?`<img loading="lazy" src="${esc(f.src)}" alt="${esc(f.alt)}">`:scene(q.scene))(photoOf(q.scene)), img=p=>pic(p.shots[0]);
 const chips=c=>`<div class="conds">${c.map(([s,w])=>`<span class="cd ${w?'w':''}">${esc(s)}</span>`).join('')}</div>`;
 const names=l=>l.map(first).join(', ').replace(/, ([^,]*)$/,' und $1');
 const near=t=>posts().filter(p=>{if(p.tour===t.id)return true;const w=where(p);return nearest(t.pts,w.x,w.y).d<4}).sort((a,b)=>(a.at?0:a.ago)-(b.at?0:b.ago));
@@ -72,7 +74,7 @@ const VIEWS={
  feed(){
   const l=posts().filter(p=>S.tab==='region'||p.u==='ich'||S.follow[p.u]).sort((a,b)=>(b.at||0)-(a.at||0)||a.ago-b.ago), seen={}, last=l.filter(p=>!seen[p.u]&&(seen[p.u]=1)), iv=invite();
   view.innerHTML=`<header class="top"><h2>Spur</h2><div class="seg" id="ftab"><i class="blob"></i><button data-act="tab" data-id="freunde" aria-pressed="${S.tab==='freunde'}">Freunde</button><button data-act="tab" data-id="region" aria-pressed="${S.tab==='region'}">Region</button></div></header>
-  <div class="lately" role="group" aria-label="Zuletzt unterwegs">${last.map(p=>`<button data-act="post" data-id="${p.id}"><span class="ring"><span class="ph">${img(p)}</span></span><span>${first(p.u)}</span></button>`).join('')}</div>${l.map((p,i)=>card(p)+(iv&&!i?`<div style="margin:0 0 34px">${planCard(iv)}</div>`:'')).join('')||'<p class="none">Noch nichts da. Unter „Region“ findest du Leute zum Folgen.</p>'}<p class="ex">Personen und Beiträge sind Beispiele.</p>`;
+  <div class="lately" role="group" aria-label="Zuletzt unterwegs">${last.map(p=>`<button data-act="post" data-id="${p.id}"><span class="ring"><span class="ph">${img(p)}</span></span><span>${first(p.u)}</span></button>`).join('')}</div>${l.map((p,i)=>card(p)+(iv&&!i?`<div style="margin:0 0 34px">${planCard(iv)}</div>`:'')).join('')||'<p class="none">Noch nichts da. Unter „Region“ findest du Leute zum Folgen.</p>'}<p class="ex">Personen und Beiträge sind Beispiele.${Object.keys(PHOTOS).length?' <button class="lnk" data-act="credits">Fotografen und Lizenzen</button>':''}</p>`;
   FX.blob($('#ftab'),S.tab==='region'?1:0);
  },
  entdecken(){
@@ -83,7 +85,7 @@ const VIEWS={
  },
  tour(id){
   const t=T(id); if(!t) return go('feed'); const l=near(t), c=l.flatMap(p=>p.cond.map(k=>[p,k])).slice(0,3);
-  const q=hero?.id===id?hero.q:l[0]?.shots[0]||{scene:'ridge'}, st=[[t.km,n1,'km'],[t.up,n0,'Hm bergauf'],[t.min,hm,'Stunden'],[t.top,n0,'m höchster']];
+  const q=hero?.id===id?hero.q:l[0]?.shots[0]||{scene:'see8'}, st=[[t.km,n1,'km'],[t.up,n0,'Hm bergauf'],[t.min,hm,'Stunden'],[t.top,n0,'m höchster']];
   view.classList.add('solo');
   view.innerHTML=`<div class="hero"><div class="hero-img pic">${pic(q)}</div><div class="scrim"></div><button class="rb back g on-pic" data-act="back" aria-label="Zurück">${ic('back')}</button><button class="rb save g on-pic ${S.saved[id]?'on':''}" data-act="save" data-id="${id}" aria-label="Tour merken" aria-pressed="${!!S.saved[id]}">${ic('save')}</button>
   <div class="in"><p>${t.sport}, ${t.diff.toLowerCase()}, ${n1(rating(t))} von 5 Sternen (${t.n+(S.rate[id]?1:0)})</p><h2>${t.name}</h2><div class="stats g on-pic" id="hst">${stats(st)}</div></div></div>
@@ -124,7 +126,7 @@ function hits(jump){
   $('#filters').innerHTML=[['off','Offiziell',F.off],...['Wandern','Mountainbike','Radtour'].map(s=>['sport',s,F.sport===s]),...['Leicht','Mittel','Schwer'].map(s=>['diff',s,F.diff===s])].map(([k,s,on])=>`<button class="f g" data-act="filter" data-k="${k}" data-id="${s}" aria-pressed="${on}">${s}</button>`).join('');
   const l=found(), ps=posts().filter(p=>l.some(t=>t.id===p.tour)), tm=F.mode==='touren'; if(!l.some(t=>t.id===F.sel)) F.sel=l[0]?.id;
   $('#mode').innerHTML='<i class="blob"></i>'+[['touren',`${l.length} ${l.length===1?'Tour':'Touren'}`],['posts',`${ps.length} ${ps.length===1?'Beitrag':'Beiträge'}`]].map(([m,s])=>`<button data-act="mode" data-id="${m}" aria-pressed="${F.mode===m}">${s}</button>`).join(''); FX.blob($('#mode'),tm?0:1);
-  $('#hits').innerHTML=(tm?l.map(t=>{const p=near(t)[0],k=p?.cond[0];return `<button class="g" data-go="tour-${t.id}" data-t="${t.id}"><span class="pic">${p?img(p):scene('ridge')}</span><span><b>${t.name}</b><span class="dim">${n1(t.km)} km, ${n0(t.up)} Hm, ${dur(t.min)}</span>${k?`<span class="cd ${k[1]?'w':''}">${esc(k[0])}</span>`:''}</span></button>`})
+  $('#hits').innerHTML=(tm?l.map(t=>{const p=near(t)[0],k=p?.cond[0];return `<button class="g" data-go="tour-${t.id}" data-t="${t.id}"><span class="pic">${p?img(p):pic({scene:'see8'})}</span><span><b>${t.name}</b><span class="dim">${n1(t.km)} km, ${n0(t.up)} Hm, ${dur(t.min)}</span>${k?`<span class="cd ${k[1]?'w':''}">${esc(k[0])}</span>`:''}</span></button>`})
    :ps.map(p=>`<button class="g" data-act="post" data-id="${p.id}"><span class="pic">${img(p)}</span><span><b>${USERS[p.u][0]}</b><span class="dim">${T(p.tour).name}</span><span class="dim">${ago(p)}</span></span></button>`)).join('')||'<p class="none g">Nichts gefunden. Versuche einen anderen Ort oder nimm Filter heraus.</p>';
   const d=$('#hits'), c=tm&&d.querySelector(`[data-t="${F.sel}"]`); document.querySelectorAll('#hits>.g,#filters>.g').forEach(FX.lens); d.scrollLeft=c?c.offsetLeft-16:0; map.moved=false; lines();
 }
@@ -182,8 +184,10 @@ function tick(ts){
 }
 const stopsOf=t=>t.stops||=POIS.flatMap(([n,x,y])=>{const k=nearest(t.pts,x,y);return k.d<9&&t.cum[k.i]>t.len*.04&&t.cum[k.i]<t.len*.96?[[n,t.cum[k.i]]]:[]}).sort((a,b)=>a[1]-b[1]);
 function climb(p){let u=0,r=p[0]?.[2];for(const q of p){if(q[2]-r>5){u+=q[2]-r;r=q[2]}else if(r-q[2]>5)r=q[2]}return u}
-const sceneAt=(t,e,i=0)=>(t.sport!=='Wandern'?(e>900?'mud':['lake','bike'][i%2]):e>1450?['ridge','scree'][i%2]:e>1150?['scree','ridge'][i%2]:e<760?'lake':['forest','hut','mud'][i%3].replace(t.sport==='Wandern'?'mud':'','ridge'))+(i%2?'~':'');
-function shot(){const g=gps(),t=run.t;run.shots.push({scene:sceneAt(t,g.e,run.shots.length),x:g.x,y:g.y});toast(`Foto bei km ${n1(run.s/t.len*t.km)} gespeichert`)}
+// Beispielaufnahmen für die simulierte Kamera, passend zur Tour
+const CAM={neureuth:['wald2','neu4','bau2'],riederstein:['wald3','rie4','bau3'],baumgarten:['wald2','bau3','rie4'],wallberg:['wald2','wal4','wal2'],hirschberg:['wald3','hir5','hir4'],seerunde:['see8','see7','see3'],aueralm:['wald3','mtb2','wald1']};
+const sceneAt=(t,i=0)=>CAM[t.id][i%3];
+function shot(){const g=gps(),t=run.t;run.shots.push({scene:sceneAt(t,run.shots.length),x:g.x,y:g.y});toast(`Foto bei km ${n1(run.s/t.len*t.km)} gespeichert`)}
 
 /* Aufgezeichnete Strecke mit allen bekannten Touren vergleichen (Toleranz rund 65 m) */
 function match(track){
@@ -193,7 +197,7 @@ function match(track){
 }
 function finish(){
   const r=run; if(r.pts.length<12) return toast('Geh noch ein Stück, dann kannst du beenden.');
-  const m=match(r.pts), km=r.s/r.t.len*r.t.km, up=climb(r.pts), sh=r.shots.length?r.shots:[.25,.5,.8].map((f,i)=>{const h=r.pts[r.pts.length*f|0];return{scene:sceneAt(r.t,h[2],i),x:h[0],y:h[1]}});
+  const m=match(r.pts), km=r.s/r.t.len*r.t.km, up=climb(r.pts), sh=r.shots.length?r.shots:[.25,.5,.8].map((f,i)=>{const h=r.pts[r.pts.length*f|0];return{scene:sceneAt(r.t,i),x:h[0],y:h[1]}});
   draft={m,km,up,min:r.s/r.t.len*r.t.min,track:r.pts,shots:sh,sel:sh.map((_,i)=>i),mit:r.mates.map(m=>m.u),text:'',cond:[],rate:0,priv:false,hide:true}; run=null; go('teilen'); mark('fertig');
 }
 const CONDS=[['Weg trocken'],['Gute Sicht'],['Hütte offen'],['Wenig los'],['Matschig',1],['Schnee',1],['Viel los',1],['Weg versperrt',1]];
@@ -270,7 +274,7 @@ let hero=null, came=null, origin=null;
 function source(b){
   const a=b.closest('[data-post]'); let el,q,sel,i=0,r='32px';
   if(a){const s=a.querySelector('.sl');i=Math.round(s.scrollLeft/s.clientWidth);el=s.children[i];q=P(a.dataset.post).shots[i];sel=`[data-post="${a.dataset.post}"] .sl`}
-  else if(b.dataset.t){const p=near(T(b.dataset.t))[0];el=b.querySelector('.pic');q=p?p.shots[0]:{scene:'ridge'};sel=`[data-t="${b.dataset.t}"] .pic`;r='22px'}
+  else if(b.dataset.t){const p=near(T(b.dataset.t))[0];el=b.querySelector('.pic');q=p?p.shots[0]:{scene:'see8'};sel=`[data-t="${b.dataset.t}"] .pic`;r='22px'}
   else return null;
   const c=el.querySelector(':scope>svg,:scope>img');return{q,sel,i,r,html:c.outerHTML,tf:getComputedStyle(c).transform,rect:FX.rel(el,phone)};
 }
@@ -309,6 +313,7 @@ function refresh(){if(ORDER.includes(route)&&route!=='entdecken'||route.startsWi
 const ACT={
  tab:e=>{S.tab=e.id;keep();VIEWS.feed();if(!FX.calm())view.querySelectorAll('.card').forEach((c,i)=>i<2&&c.animate([{transform:'translateY(40px)',opacity:0},{transform:'none',opacity:1}],{duration:560,easing:FX.soft}))}, follow:e=>{S.follow[e.id]=!S.follow[e.id];keep();toast(S.follow[e.id]?`Du folgst ${USERS[e.id][0]}`:`Du folgst ${USERS[e.id][0]} nicht mehr`);redo()},
  like:e=>{const on=S.liked[e.id]=!S.liked[e.id];keep();press('like',e.id,on,P(e.id).likes+(on?1:0))}, save:e=>{const on=S.saved[e.id]=!S.saved[e.id];keep();toast(on?'Tour gemerkt':'Tour nicht mehr gemerkt');press('save',e.id,on,on?'Gemerkt':'Merken');if(['los','profil'].includes(route))refresh()},
+ credits:()=>{sheet(`<h3 class="s">Fotografen und Lizenzen</h3><p class="ex">Frei lizenzierte Fotos von Wikimedia Commons, zugeschnitten und farblich leicht angepasst. Sie stammen nicht von den Beispielpersonen. Einige Wald- und Radbilder zeigen andere Gegenden.</p>${Object.values(PHOTOS).map(f=>`<div class="cr"><img src="${esc(f.src)}" alt=""><p><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.alt)}</a><br>${esc(f.by)}, <a href="${esc(f.licUrl)}" target="_blank" rel="noopener">${esc(f.lic)}</a></p></div>`).join('')}`);$('#sheet').dataset.k=''},
  talk:e=>talk(e.id), post:e=>openPost(e.id), close:()=>closeSheet(), back:()=>{const h=hist.pop()||['feed',0];go(h[0],h)},
  play:(e,b)=>{b=b.closest('.pic');b.classList.remove('playing');void b.offsetWidth;b.classList.add('playing');clearTimeout(b.t);b.t=setTimeout(()=>b.classList.remove('playing'),9000);mark('post')},
  turn:(e,b)=>{const s=b.closest('.car').querySelector('.sl');s.scrollBy({left:e.v*s.clientWidth})}, spot:(e,b)=>{focus=+e.f;origin=source(b);go('tour-'+e.id)}, mode:e=>{F.mode=e.id;hits()},

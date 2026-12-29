@@ -30,4 +30,5 @@ function draw(kind){
   if(kind==='bike') s+=far+peak(80,340,330,175,l,d,1)+`<path d="M0 500V345Q200 300 400 350V500Z" fill="#9cbf52"/><path d="M0 420Q180 350 400 400V500H0Z" fill="#7da544"/><path d="M-20 500Q90 420 240 412T410 372V392Q330 430 270 440T150 510Z" fill="#e9dfc8"/>`+tree(330,365,80)+tree(362,370,96)+tree(20,372,86)+rider(205,448,1.25);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${s}<rect y="180" width="400" height="190" fill="url(#h)"/></svg>`;
 }
-const imgs={}; const sceneImg=k=>{ if(!imgs[k]){const i=new Image(400,500); i.src='data:image/svg+xml,'+encodeURIComponent(scene(k).replace('<svg','<svg width="400" height="500"')); imgs[k]=i} return imgs[k]; };
+const imgs={}; const photoOf=k=>PHOTOS[k];
+const sceneImg=k=>{ if(!imgs[k]){const f=photoOf(k); if(f){const i=new Image();i.src=f.src;return imgs[k]=i} const i=new Image(400,500); i.src='data:image/svg+xml,'+encodeURIComponent(scene(k).replace('<svg','<svg width="400" height="500"')); imgs[k]=i} return imgs[k]; };
