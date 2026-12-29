@@ -1,5 +1,4 @@
 // Gezeichnete Beispielbilder. In der echten App stehen hier Fotos und Videos der Nutzer.
-let gid=0;
 const poly=(p,f)=>`<polygon points="${p.map(q=>q.map(v=>v.toFixed(1)).join()).join(' ')}" fill="${f}"/>`;
 function peak(cx,by,w,h,lit,dark,snow){
   const P=(a,b)=>[cx+a*w,by-b*h], T=P(0,1), L=[P(-.5,0),P(-.33,.36),P(-.2,.6)], R=[P(.14,.68),P(.25,.46),P(.5,0)];
@@ -9,10 +8,17 @@ function peak(cx,by,w,h,lit,dark,snow){
 const tree=(x,y,h,a='#2d6a4a',b='#1d4d37')=>[0,.24,.48].map((o,i)=>{const w=h*(.27-.055*i),t=y-h*(o+.5),u=y-h*o;return poly([[x-w,u],[x,t],[x+w,u]],a)+poly([[x,u],[x,t],[x+w,u]],b)}).join('');
 const hiker=(x,y,s,c='#d92b1c')=>`<g transform="translate(${x} ${y}) scale(${s})" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M-1-22-7-10-9 0M1-22 7-12 10 0" stroke="#1d2a33" stroke-width="6"/><path d="M0-25 2-43" stroke="${c}" stroke-width="13"/><path d="M-9-30-7-46" stroke="#f2b61d" stroke-width="9"/><path d="M4-41 13-32 19-34" stroke="${c}" stroke-width="5"/><path d="M19-36 23 0" stroke="#1d2a33" stroke-width="2"/><circle cx="4" cy="-57" r="7" fill="#e6b08c"/><path d="M-3-60Q4-69 11-60" stroke="#1d2a33" stroke-width="5"/></g>`;
 const rider=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})" stroke-linecap="round" stroke-linejoin="round" fill="none"><g stroke="#161d22" stroke-width="4"><circle cx="-26" cy="-17" r="17"/><circle cx="28" cy="-17" r="17"/></g><path d="M-26-17-12-42 18-42 28-17M-12-42 0-17-26-17M0-17 18-42 17-50 24-52" stroke="#d92b1c" stroke-width="4"/><path d="M-13-50 6-38 0-17" stroke="#1d2a33" stroke-width="7"/><path d="M-12-54 6-77" stroke="#1f6fae" stroke-width="13"/><path d="M7-74 13-60 22-53" stroke="#1f6fae" stroke-width="5"/><circle cx="14" cy="-88" r="7" fill="#e6b08c"/><path d="M5-91Q13-103 22-91Z" fill="#ffd21f" stroke="#ffd21f" stroke-width="3"/></g>`;
-function scene(kind){
-  const id='g'+(++gid), sky={hut:['#e9785b','#ffd9a0'],forest:['#a8d3e4','#e4f2ee'],mud:['#8fa9b6','#d5dee0'],snow:['#3f8fce','#cfe8f7'],lake:['#5fb2e3','#dff2fb'],scree:['#6fa9cf','#e9eef0'],bike:['#73bdea','#fdf0cf'],ridge:['#4a9fdc','#d8effb']}[kind];
+// Farben gedämpft, damit die Bilder ruhig und wie aus einer Hand wirken
+const calm=c=>{let [r,g,b]=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)); const y=.3*r+.59*g+.11*b; return '#'+[[r,1.02],[g,1],[b,.97]].map(([v,k])=>Math.round(Math.max(0,Math.min(255,((y+(v-y)*.62)*.93+12)*k))).toString(16).padStart(2,'0')).join('')};
+const SC={};
+function scene(k){ // ein ~ am Ende spiegelt das Motiv
+  if(SC[k]) return SC[k]; const flip=k.endsWith('~'), raw=draw(flip?k.slice(0,-1):k).replace(/#([\da-f]{3})(?=["'])/g,(_,h)=>'#'+[...h].map(x=>x+x).join('')).replace(/#[\da-f]{6}/g,calm);
+  return SC[k]=flip?raw.replace(/(<\/defs>)([\s\S]*)(<\/svg>)/,'$1<g transform="matrix(-1 0 0 1 400 0)">$2</g>$3'):raw;
+}
+function draw(kind){
+  const id='g'+kind, sky={hut:['#e9785b','#ffd9a0'],forest:['#a8d3e4','#e4f2ee'],mud:['#8fa9b6','#d5dee0'],snow:['#3f8fce','#cfe8f7'],lake:['#5fb2e3','#dff2fb'],scree:['#6fa9cf','#e9eef0'],bike:['#73bdea','#fdf0cf'],ridge:['#4a9fdc','#d8effb']}[kind];
   const dusk=kind==='hut', L=dusk?'#b98a92':'#a9c0cf', D=dusk?'#8b6480':'#7f9db3', l=dusk?'#8f6a72':'#93a3a6', d=dusk?'#5e4660':'#66797f';
-  let s=`<defs><linearGradient id="${id}" x2="0" y2="1"><stop stop-color="${sky[0]}"/><stop offset=".62" stop-color="${sky[1]}"/></linearGradient></defs><rect width="400" height="500" fill="url(#${id})"/>`;
+  let s=`<defs><linearGradient id="${id}" x2="0" y2="1"><stop stop-color="${sky[0]}"/><stop offset=".62" stop-color="${sky[1]}"/></linearGradient><linearGradient id="h" x2="0" y2="1"><stop stop-color="#f4efe6" stop-opacity="0"/><stop offset=".6" stop-color="#f4efe6" stop-opacity=".2"/><stop offset="1" stop-color="#f4efe6" stop-opacity="0"/></linearGradient></defs><rect width="400" height="500" fill="url(#${id})"/>`;
   s+=`<circle cx="${dusk?300:90}" cy="${dusk?205:85}" r="${dusk?34:26}" fill="#fff6d8"/>`;
   const far=peak(60,300,260,130,L,D)+peak(250,300,300,165,L,D)+peak(390,300,240,120,L,D);
   if(kind==='ridge') s+=far+peak(300,400,420,230,l,d,1)+`<path d="M0 500V395Q90 330 170 322T330 372 400 410V500Z" fill="#6fa04e"/><path d="M170 322Q250 335 330 372T400 410V500H215Q235 400 170 322Z" fill="#507f3c"/><path d="M60 500Q120 430 128 395T168 324" stroke="#e8d7ac" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M196 326V262M180 280H212" stroke="#4d3828" stroke-width="7"/>`+hiker(150,330,1.05);
@@ -22,6 +28,6 @@ function scene(kind){
   if(kind==='hut') s+=far+peak(110,360,340,215,l,d)+`<path d="M0 500V380Q130 330 260 350T400 372V500Z" fill="#4f6a45"/><path d="M260 350Q340 360 400 372V500H300Q310 410 260 350Z" fill="#38513a"/>`+poly([[140,425],[140,362],[285,362],[285,425]],'#7a4a2c')+poly([[285,425],[285,362],[325,352],[325,412]],'#4f2f1d')+poly([[122,366],[160,306],[272,306],[304,366]],'#3b3436')+poly([[272,306],[304,366],[338,354],[300,302]],'#292427')+[160,196,248].map(x=>`<rect x="${x}" y="378" width="20" height="20" fill="#ffd978"/>`).join('')+`<rect x="222" y="376" width="19" height="49" fill="#2c1a10"/><path d="M252 306V282H264V306" fill="#3b3436"/><path d="M231 425Q220 460 150 500" stroke="#d9c08d" stroke-width="13" fill="none"/>`+tree(358,430,120,'#33533f','#22392e')+tree(60,445,130,'#33533f','#22392e')+hiker(195,460,.8);
   if(kind==='forest'||kind==='mud') s+=far+`<path d="M0 500V300H400V500Z" fill="${kind==='mud'?'#5d7a4b':'#7aa650'}"/>`+[130,160,245,275,300].map((x,i)=>tree(x,330,105+i%2*24,'#5d927a','#467863')).join('')+`<path d="M120 500Q190 420 195 380T212 322L222 322Q232 380 245 420T330 500Z" fill="${kind==='mud'?'#7b5b3d':'#d8bf8d'}"/>`+(kind==='mud'?`<ellipse cx="222" cy="462" rx="46" ry="11" fill="#a9bcc4"/><ellipse cx="208" cy="412" rx="20" ry="5" fill="#a9bcc4"/><path d="M180 500Q205 440 206 400M285 500Q246 430 226 390" stroke="#54391f" stroke-width="6" fill="none" stroke-dasharray="9 6"/>`:'')+[[20,470,300],[78,420,220],[385,480,320],[325,425,230]].map(a=>tree(...a)).join('')+(kind==='mud'?rider(235,405,.62):hiker(222,415,.95));
   if(kind==='bike') s+=far+peak(80,340,330,175,l,d,1)+`<path d="M0 500V345Q200 300 400 350V500Z" fill="#9cbf52"/><path d="M0 420Q180 350 400 400V500H0Z" fill="#7da544"/><path d="M-20 500Q90 420 240 412T410 372V392Q330 430 270 440T150 510Z" fill="#e9dfc8"/>`+tree(330,365,80)+tree(362,370,96)+tree(20,372,86)+rider(205,448,1.25);
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${s}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${s}<rect y="180" width="400" height="190" fill="url(#h)"/></svg>`;
 }
 const imgs={}; const sceneImg=k=>{ if(!imgs[k]){const i=new Image(400,500); i.src='data:image/svg+xml,'+encodeURIComponent(scene(k).replace('<svg','<svg width="400" height="500"')); imgs[k]=i} return imgs[k]; };
